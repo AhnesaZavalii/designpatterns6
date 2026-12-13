@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",nodesep=.22,ranksep=.4,dpi=180]
+node [shape=record, fontname="DejaVu Sans", fontsize=11,style=filled, color="#25797a",fillcolor="#edf7f5"]
+edge [color="#37506a",arrowsize=.7]
+api [label="{FastAPI|predict() • batch()}"]
+service [label="{PredictionService|predict_one() • predict_many()}"]
+repo [label="{LocalModelRepository|save() • load()}"]
+pipe [label="{Pipeline|fit() • predict()}"]
+prep [label="{PrepareData|fit() • transform()}"]
+factory [label="{factory.py|make_model() • make_scaler()}"]
+strategy [label="{ModelStrategy|build()}"]
+scaler [label="{«interface» Scaler|fit() • transform()}"]
+api -> service -> repo
+service -> pipe
+repo -> pipe [style=dashed]
+pipe -> prep [dir=both,arrowtail=diamond]
+pipe -> factory [style=dashed]
+factory -> strategy
+factory -> scaler
+{Dummy LinearRidge Forest Forest8} -> strategy [arrowhead=empty]
+{Standard MinMax NoScaling} -> scaler [arrowhead=empty,style=dashed]
+}

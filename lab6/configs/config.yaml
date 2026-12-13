@@ -1,0 +1,10 @@
+version: v1
+random_state: 42
+rare_threshold: 0.01
+selection: [all, 15]
+derived: [false, true]
+models:
+  dummy: [none]
+  ridge: [standard, minmax]
+  forest: [none]
+  forest8: [none]
